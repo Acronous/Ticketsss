@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive concert ticket booking front-end prototype.">
+  <title>Melodia — Concert Ticket Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Melodia home"><span class="brand-mark">M</span> Melodia<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#events">Concerts</a><a href="#booking">Book Tickets</a><a href="#records">My Bookings</a><a href="#about">About</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <h1>Your next<br><span>favorite night.</span></h1>
+        <p class="hero-text">Find the show ypu want and Pick your seats :).</p>
+        <a class="button button-primary" href="#events">Explore concerts <span>↗</span></a>
+        <div class="hero-note"><span class="live-dot"></span> BOOK YOUR TICKETS NOW!!!</div>
+      </div>
+      <div class="hero-art" aria-label="Concert stage illustration">
+        <div class="stage-glow"></div><div class="beam beam-one"></div><div class="beam beam-two"></div>
+        <div class="crowd"><span>▂</span><span>▃</span><span>▂</span><span>▅</span><span>▃</span><span>▆</span><span>▂</span><span>▅</span><span>▃</span></div>
+        <div class="stage-label">ENJOY THE<br><b>MUSIC</b></div>
+        <div class="floating-ticket">✦ starts next <br><strong>YEAR!!!</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="section-heading"><div><p class="eyebrow">ON THE RADAR</p><h2>AVAILABLE CONCERT TICKET</h2></div><span class="section-count">01 — DISCOVER</span></div>
+      <div class="filters">
+        <label class="search-wrap"><span>⌕</span><input id="eventSearch" type="search" placeholder="Search artist or venue…" aria-label="Search concerts"></label>
+        <select id="genreFilter" aria-label="Filter by genre"><option value="">All genres</option><option>Pop</option><option>Rock</option><option>Indie</option><option>R&B</option><option>OPM</option></select>
+      </div>
+      <div class="event-grid" id="eventGrid"></div>
+    </section>
+
+    <section class="booking-section section" id="booking">
+      <div class="section-heading"><div><p class="eyebrow">MAKE IT HAPPEN</p><h2>Book your tickets</h2></div><span class="section-count">02 — RESERVE</span></div>
+      <div class="booking-layout">
+        <div class="booking-info"><div class="booking-icon">♫</div><h3>One good night<br>starts here.</h3><p>Choose a concert you like, select a ticket type and the quantity, then enter your details. </p><div class="mini-stat">
+        <form id="bookingForm" class="booking-form">
+          <div class="form-row"><label for="eventSelect">Concert <span>*</span></label><select id="eventSelect" required><option value="">Select a concert</option></select></div>
+          <div class="form-row two"><div><label for="ticketType">Ticket type <span>*</span></label><select id="ticketType" required><option value="General">General Admission</option><option value="VIP">VIP</option><option value="Premium">Premium</option></select></div><div><label for="quantity">Quantity <span>*</span></label><input id="quantity" type="number" min="1" max="6" value="1" required></div></div>
+          <div class="form-row two"><div><label for="customerName">Full name <span>*</span></label><input id="customerName" type="text" minlength="2" maxlength="70" placeholder="Your name" required></div><div><label for="customerEmail">Email address <span>*</span></label><input id="customerEmail" type="email" maxlength="100" placeholder="you@example.com" required></div></div>
+          <div class="price-preview"><div><span>Estimated total</span><small>Demo price · PHP</small></div><strong id="totalPrice">₱0.00</strong></div>
+          <p class="form-hint">* Required fields. Maximum 6 ticket per booking. to  process your payments. :))</p>
+          <button class="button button-primary full" type="submit">Confirm booking <span>↗</span></button>
+          <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section records-section" id="records">
+      <div class="section-heading"><div><p class="eyebrow">YOUR PLANS</p><h2>Booking records</h2></div><span class="section-count">03 — MANAGE</span></div>
+      <div class="record-toolbar"><input id="recordSearch" type="search" placeholder="Search reference, name or event…" aria-label="Search booking records"><select id="statusFilter" aria-label="Filter booking status"><option value="">All statuses</option><option>Confirmed</option><option>Cancelled</option></select><span id="recordCount">0 bookings</span></div>
+      <div id="recordsList" class="records-list"></div>
+    </section>
+
+    <section class="about-section" id="about"><div><p class="eyebrow">ABOUT US!!!</p><h2>Music brings<br>us together.</h2></div><p>This is our simple and convenient online ticket booking website designed to make booking concert tickets easier and faster to order your tickets</p></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">M</span> Melodia<span class="brand-dot">.</span></a><span>© 2026 </span><a href="#home">Back to top ↑</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
